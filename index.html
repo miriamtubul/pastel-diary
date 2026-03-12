@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#F8C8D4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>יומן פסטלי 🌸</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&family=Heebo:wght@300;400;500;700&family=Secular+One&family=Noto+Serif+Hebrew:wght@300;400;600&family=Frank+Ruhl+Libre:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #FFF0F5;
+    --bg2: #FFE8F0;
+    --card: #FFFFFF;
+    --header-bg: linear-gradient(135deg, #F9C5D5 0%, #D4B8E0 50%, #B8D4E8 100%);
+    --today: #B39DDB;
+    --today-text: #fff;
+    --accent1: #F48FB1;
+    --accent2: #CE93D8;
+    --accent3: #90CAF9;
+    --text-main: #4A3F5C;
+    --text-light: #9E8FAA;
+    --text-soft: #C5B8D0;
+    --shadow: 0 4px 20px rgba(180,150,200,0.15);
+    --shadow-hover: 0 8px 30px rgba(180,150,200,0.25);
+    --radius: 20px;
+    --radius-sm: 12px;
+    --font-main: 'Rubik', sans-serif;
+
+    --task-c1: #FFB3C6; --task-c2: #B5EAD7; --task-c3: #C7CEEA;
+    --task-c4: #FFDAC1; --task-c5: #E2F0CB; --task-c6: #F0C4D4;
+    --task-c7: #B5D5F5; --task-c8: #F5E6CC;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: var(--font-main);
+    background: var(--bg);
+    color: var(--text-main);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(244,143,177,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(206,147,216,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(144,202,249,0.05) 0%, transparent 70%);
+  }
+
+  /* HEADER */
+  .app-header {
+    background: var(--header-bg);
+    padding: 18px 20px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(180,150,200,0.2);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .app-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    color: white;
+    text-shadow: 0 2px 8px rgba(100,60,120,0.2);
+    letter-spacing: 1px;
+  }
+
+  /* VIEW TOGGLE */
+  .view-toggle {
+    display: flex;
+    background: rgba(255,255,255,0.35);
+    border-radius: 30px;
+    padding: 3px;
+    gap: 2px;
+    backdrop-filter: blur(8px);
+  }
+
+  .view-btn {
+    border: none;
+    background: transparent;
+    color: rgba(80,50,100,0.7);
+    font-family: var(--font-main);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+
+  .view-btn.active {
+    background: white;
+    color: var(--today);
+    box-shadow: 0 2px 8px rgba(150,100,200,0.2);
+  }
+
+  /* NAV */
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-btn {
+    border: none;
+    background: rgba(255,255,255,0.4);
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-btn:active { transform: scale(0.9); }
+
+  .nav-label {
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 1px 4px rgba(100,60,120,0.2);
+    letter-spacing: 0.5px;
+  }
+
+  /* STICKER BAR */
+  .sticker-bar {
+    background: var(--card);
+    padding: 10px 16px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    border-bottom: 1px solid rgba(200,170,220,0.15);
+    scrollbar-width: none;
+  }
+
+  .sticker-bar::-webkit-scrollbar { display: none; }
+
+  .sticker-item {
+    font-size: 22px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 4px;
+    border-radius: 8px;
+    transition: transform 0.15s;
+    flex-shrink: 0;
+  }
+
+  .sticker-item:active { transform: scale(1.4); }
+
+  /* ===== MONTHLY VIEW ===== */
+  .month-view {}
+
+  .weekdays-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: rgba(200,170,220,0.1);
+    border-bottom: 1px solid rgba(200,170,220,0.15);
+  }
+
+  .weekday-label {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-light);
+    padding: 8px 0;
+    letter-spacing: 0.5px;
+  }
+
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: rgba(200,170,220,0.1);
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .day-cell {
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    padding: 6px 4px;
+    min-height: 70px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 1px 6px rgba(180,150,200,0.08);
+  }
+
+  .day-cell:active { transform: scale(0.96); }
+  .day-cell.other-month { opacity: 0.35; background: transparent; box-shadow: none; }
+
+  .day-cell.today {
+    background: var(--today);
+    box-shadow: 0 4px 16px rgba(179,157,219,0.45);
+  }
+
+  .day-num {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .day-cell.today .day-num { color: white; }
+
+  .day-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    justify-content: center;
+  }
+
+  .day-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+
+  .day-stickers {
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  /* ===== WEEK VIEW ===== */
+  .week-view {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .week-day-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .week-day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(200,170,220,0.08);
+    border-bottom: 1px solid rgba(200,170,220,0.1);
+    cursor: pointer;
+  }
+
+  .week-day-header.today-header {
+    background: linear-gradient(135deg, rgba(179,157,219,0.2), rgba(244,143,177,0.15));
+  }
+
+  .week-day-label {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .week-day-label.today-label { color: var(--today); }
+
+  .week-day-date {
+    font-size: 12px;
+    color: var(--text-light);
+  }
+
+  .week-day-badge {
+    background: var(--today);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  .week-day-tasks {
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .week-day-form {
+    padding: 10px 12px;
+    border-top: 1px solid rgba(200,170,220,0.1);
+  }
+
+  /* ===== DAY VIEW ===== */
+  .day-view {
+    padding: 16px;
+  }
+
+  .day-view-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .day-view-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    color: var(--today);
+    margin-bottom: 4px;
+  }
+
+  .day-view-date {
+    font-size: 14px;
+    color: var(--text-light);
+  }
+
+  .day-view-stickers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+    min-height: 20px;
+  }
+
+  .placed-sticker {
+    font-size: 24px;
+    cursor: pointer;
+    animation: stickerPop 0.3s ease;
+    position: relative;
+    display: inline-block;
+  }
+
+  .placed-sticker:hover::after {
+    content: '✕';
+    position: absolute;
+    top: -4px; right: -4px;
+    background: #FF8A80;
+    color: white;
+    border-radius: 50%;
+    width: 14px; height: 14px;
+    font-size: 8px;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 14px;
+  }
+
+  @keyframes stickerPop {
+    0% { transform: scale(0) rotate(-10deg); }
+    60% { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+
+  /* TASK CARDS */
+  .task-card {
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    animation: taskSlideIn 0.3s ease;
+    position: relative;
+    margin-bottom: 6px;
+  }
+
+  @keyframes taskSlideIn {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .task-check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,0,0,0.15);
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+
+  .task-check.done {
+    background: rgba(255,255,255,0.8);
+    border-color: rgba(0,0,0,0.25);
+  }
+
+  .task-check.done::after {
+    content: '✓';
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(0,0,0,0.4);
+  }
+
+  .task-text {
+    flex: 1;
+    word-break: break-word;
+    line-height: 1.4;
+    font-size: 14px;
+  }
+
+  .task-text.done {
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
+
+  .task-delete {
+    border: none;
+    background: rgba(255,255,255,0.4);
+    color: rgba(0,0,0,0.3);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    opacity: 0;
+  }
+
+  .task-card:hover .task-delete { opacity: 1; }
+  .task-card:active .task-delete { opacity: 1; }
+  .task-delete:active { transform: scale(0.9); }
+
+  /* ADD TASK FORM */
+  .add-task-form {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-top: 12px;
+  }
+
+  .form-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .task-input {
+    width: 100%;
+    border: 2px solid rgba(200,170,220,0.2);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-family: var(--font-main);
+    font-size: 14px;
+    color: var(--text-main);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+    min-height: 60px;
+  }
+
+  .task-input:focus { border-color: rgba(200,170,220,0.5); }
+
+  .form-options {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* Color picker */
+  .color-picker {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .color-swatch {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+
+  .color-swatch.selected {
+    border-color: rgba(80,50,100,0.5);
+    transform: scale(1.2);
+  }
+
+  /* Font picker */
+  .font-select {
+    border: 2px solid rgba(200,170,220,0.25);
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: var(--text-main);
+    background: var(--bg);
+    outline: none;
+    cursor: pointer;
+    font-family: var(--font-main);
+  }
+
+  /* Text color */
+  .text-color-picker {
+    display: flex;
+    gap: 4px;
+  }
+
+  .text-color-dot {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.15s;
+  }
+
+  .text-color-dot.selected {
+    border-color: rgba(80,50,100,0.5);
+    transform: scale(1.2);
+  }
+
+  .add-btn {
+    background: var(--today);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 20px;
+    font-family: var(--font-main);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  .add-btn:active { transform: scale(0.97); opacity: 0.9; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(80,50,100,0.35);
+    z-index: 500;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal-sheet {
+    background: var(--bg);
+    border-radius: 28px 28px 0 0;
+    width: 100%;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 0 0 30px;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    scrollbar-width: none;
+  }
+
+  .modal-sheet::-webkit-scrollbar { display: none; }
+
+  .modal-overlay.open .modal-sheet {
+    transform: translateY(0);
+  }
+
+  .modal-handle {
+    width: 40px; height: 4px;
+    background: rgba(200,170,220,0.4);
+    border-radius: 4px;
+    margin: 12px auto 0;
+  }
+
+  .modal-header {
+    padding: 16px 20px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(200,170,220,0.15);
+  }
+
+  .modal-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+    color: var(--today);
+  }
+
+  .modal-close {
+    border: none;
+    background: rgba(200,170,220,0.2);
+    color: var(--text-light);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .modal-close:active { transform: scale(0.9); }
+
+  .modal-body { padding: 16px 20px; }
+
+  .modal-stickers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+    min-height: 16px;
+  }
+
+  .modal-tasks {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8px;
+  }
+
+  .empty-day {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 13px;
+    padding: 20px;
+  }
+
+  /* Form label groups */
+  .label-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .label-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* Week form compact */
+  .week-add-form {
+    background: rgba(200,170,220,0.08);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-top: 8px;
+  }
+
+  .week-task-input {
+    width: 100%;
+    border: 1.5px solid rgba(200,170,220,0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: var(--font-main);
+    font-size: 13px;
+    color: var(--text-main);
+    background: white;
+    outline: none;
+    margin-bottom: 8px;
+  }
+
+  .week-add-btn {
+    background: var(--today);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-family: var(--font-main);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    float: left;
+  }
+
+  /* Compact task in week view */
+  .task-card-sm {
+    border-radius: 8px;
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .task-check-sm {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,0,0,0.15);
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .task-check-sm.done::after {
+    content: '✓';
+    font-size: 9px;
+    font-weight: 800;
+    color: rgba(0,0,0,0.4);
+  }
+
+  /* Overflow badge */
+  .more-badge {
+    font-size: 10px;
+    color: var(--text-light);
+    text-align: center;
+    padding: 4px;
+  }
+
+  /* Responsive tweaks */
+  @media (min-width: 500px) {
+    .modal-sheet { max-width: 500px; border-radius: 28px 28px 0 0; }
+    .days-grid { gap: 6px; }
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    animation: fadeInUp 0.4s ease both;
+  }
+
+  /* Form inline options */
+  .inline-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .section-sep {
+    width: 1px; height: 20px;
+    background: rgba(200,170,220,0.3);
+  }
+</style>
+</head>
+<body>
+
+<!-- APP HEADER -->
+<header class="app-header">
+  <div class="header-top">
+    <div class="app-title">🌸 יומן פסטלי</div>
+    <div class="view-toggle">
+      <button class="view-btn" data-view="month" onclick="setView('month')">חודש</button>
+      <button class="view-btn" data-view="week" onclick="setView('week')">שבוע</button>
+      <button class="view-btn active" data-view="day" onclick="setView('day')">יום</button>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="nav-btn" onclick="navPrev()">‹</button>
+    <div class="nav-label" id="navLabel">טוען...</div>
+    <button class="nav-btn" onclick="navNext()">›</button>
+  </div>
+</header>
+
+<!-- STICKER BAR -->
+<div class="sticker-bar" id="stickerBar">
+  <button class="sticker-item" onclick="addSticker('🌸')">🌸</button>
+  <button class="sticker-item" onclick="addSticker('⭐')">⭐</button>
+  <button class="sticker-item" onclick="addSticker('🦋')">🦋</button>
+  <button class="sticker-item" onclick="addSticker('🌈')">🌈</button>
+  <button class="sticker-item" onclick="addSticker('💖')">💖</button>
+  <button class="sticker-item" onclick="addSticker('🎀')">🎀</button>
+  <button class="sticker-item" onclick="addSticker('🌻')">🌻</button>
+  <button class="sticker-item" onclick="addSticker('🍓')">🍓</button>
+  <button class="sticker-item" onclick="addSticker('✨')">✨</button>
+  <button class="sticker-item" onclick="addSticker('🌙')">🌙</button>
+  <button class="sticker-item" onclick="addSticker('🎨')">🎨</button>
+  <button class="sticker-item" onclick="addSticker('🍭')">🍭</button>
+  <button class="sticker-item" onclick="addSticker('🌺')">🌺</button>
+  <button class="sticker-item" onclick="addSticker('💫')">💫</button>
+  <button class="sticker-item" onclick="addSticker('🎵')">🎵</button>
+  <button class="sticker-item" onclick="addSticker('🌷')">🌷</button>
+  <button class="sticker-item" onclick="addSticker('🍀')">🍀</button>
+  <button class="sticker-item" onclick="addSticker('🎠')">🎠</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<main id="mainContent"></main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalIfBg(event)">
+  <div class="modal-sheet" id="modalSheet">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+const TASK_COLORS = ['#FFB3C6','#B5EAD7','#C7CEEA','#FFDAC1','#E2F0CB','#F0C4D4','#B5D5F5','#F5E6CC'];
+const TEXT_COLORS = ['#4A3F5C','#5C3D2E','#2D4739','#2C3E6B','#6B2D4A','#1A1A2E','#FFFFFF'];
+const FONTS = [
+  { name: 'Rubik', label: 'רוביק (עגול)' },
+  { name: 'Heebo', label: 'היבו (נקי)' },
+  { name: 'Secular One', label: 'סקולר (מודגש)' },
+  { name: 'Noto Serif Hebrew', label: 'נוטו (קלאסי)' },
+  { name: 'Frank Ruhl Libre', label: 'פרנק (עיתון)' },
+];
+const HEB_DAYS = ['א','ב','ג','ד','ה','ו','ש'];
+const HEB_DAYS_FULL = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const HEB_MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+
+let currentView = 'day';
+let today = new Date();
+let cursor = new Date(today);
+cursor.setHours(0,0,0,0);
+
+// Form state
+let formState = {
+  color: TASK_COLORS[0],
+  font: FONTS[0].name,
+  textColor: TEXT_COLORS[0],
+};
+
+// ============================================================
+// STORAGE
+// ============================================================
+function dateKey(d) {
+  return d.toISOString().slice(0,10);
+}
+
+function getTasks(d) {
+  return JSON.parse(localStorage.getItem('tasks_' + dateKey(d)) || '[]');
+}
+
+function saveTasks(d, tasks) {
+  localStorage.setItem('tasks_' + dateKey(d), JSON.stringify(tasks));
+}
+
+function getStickers(d) {
+  return JSON.parse(localStorage.getItem('stickers_' + dateKey(d)) || '[]');
+}
+
+function saveStickers(d, stickers) {
+  localStorage.setItem('stickers_' + dateKey(d), JSON.stringify(stickers));
+}
+
+function uid() {
+  return Math.random().toString(36).slice(2) + Date.now().toString(36);
+}
+
+function isToday(d) {
+  const t = new Date(); t.setHours(0,0,0,0);
+  const dd = new Date(d); dd.setHours(0,0,0,0);
+  return t.getTime() === dd.getTime();
+}
+
+// ============================================================
+// VIEW CONTROL
+// ============================================================
+function setView(v) {
+  currentView = v;
+  document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  render();
+}
+
+function navPrev() {
+  if (currentView === 'month') { cursor.setMonth(cursor.getMonth()-1); }
+  else if (currentView === 'week') { cursor.setDate(cursor.getDate()-7); }
+  else { cursor.setDate(cursor.getDate()-1); }
+  render();
+}
+
+function navNext() {
+  if (currentView === 'month') { cursor.setMonth(cursor.getMonth()+1); }
+  else if (currentView === 'week') { cursor.setDate(cursor.getDate()+7); }
+  else { cursor.setDate(cursor.getDate()+1); }
+  render();
+}
+
+function updateNavLabel() {
+  const lbl = document.getElementById('navLabel');
+  if (currentView === 'month') {
+    lbl.textContent = HEB_MONTHS[cursor.getMonth()] + ' ' + cursor.getFullYear();
+  } else if (currentView === 'week') {
+    const weekStart = getWeekStart(cursor);
+    const weekEnd = new Date(weekStart); weekEnd.setDate(weekEnd.getDate()+6);
+    lbl.textContent = weekStart.getDate() + ' - ' + weekEnd.getDate() + ' ' + HEB_MONTHS[weekEnd.getMonth()];
+  } else {
+    lbl.textContent = HEB_DAYS_FULL[cursor.getDay()] + ', ' + cursor.getDate() + ' ' + HEB_MONTHS[cursor.getMonth()];
+  }
+}
+
+function render() {
+  updateNavLabel();
+  const main = document.getElementById('mainContent');
+  if (currentView === 'month') renderMonth(main);
+  else if (currentView === 'week') renderWeek(main);
+  else renderDay(main);
+}
+
+// ============================================================
+// MONTH VIEW
+// ============================================================
+function renderMonth(container) {
+  const year = cursor.getFullYear(), month = cursor.getMonth();
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month+1, 0);
+  let startDow = firstDay.getDay();
+
+  let html = '<div class="month-view fade-in">';
+  html += '<div class="weekdays-row">';
+  HEB_DAYS.forEach(d => html += `<div class="weekday-label">${d}</div>`);
+  html += '</div><div class="days-grid">';
+
+  // Prev month fill
+  for (let i = 0; i < startDow; i++) {
+    const d = new Date(year, month, 1-startDow+i);
+    html += renderDayCell(d, true);
+  }
+
+  for (let d = 1; d <= lastDay.getDate(); d++) {
+    html += renderDayCell(new Date(year, month, d), false);
+  }
+
+  // Next month fill
+  const filled = startDow + lastDay.getDate();
+  const remaining = (7 - (filled % 7)) % 7;
+  for (let i = 1; i <= remaining; i++) {
+    html += renderDayCell(new Date(year, month+1, i), true);
+  }
+
+  html += '</div></div>';
+  container.innerHTML = html;
+}
+
+function renderDayCell(d, otherMonth) {
+  const tasks = getTasks(d);
+  const stickers = getStickers(d);
+  const isTod = isToday(d);
+  const key = dateKey(d);
+  let cls = 'day-cell' + (otherMonth ? ' other-month' : '') + (isTod ? ' today' : '');
+
+  let dots = tasks.slice(0,4).map(t => `<div class="day-dot" style="background:${t.color}"></div>`).join('');
+  let stickerStr = stickers.slice(0,3).join('');
+
+  return `<div class="${cls}" onclick="openDayModal('${key}')">
+    <div class="day-num">${d.getDate()}</div>
+    <div class="day-dots">${dots}</div>
+    ${stickerStr ? `<div class="day-stickers">${stickerStr}</div>` : ''}
+  </div>`;
+}
+
+// ============================================================
+// WEEK VIEW
+// ============================================================
+function getWeekStart(d) {
+  const s = new Date(d);
+  s.setDate(s.getDate() - s.getDay());
+  s.setHours(0,0,0,0);
+  return s;
+}
+
+function renderWeek(container) {
+  const weekStart = getWeekStart(cursor);
+  let html = '<div class="week-view fade-in">';
+
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(weekStart); d.setDate(weekStart.getDate() + i);
+    const isTod = isToday(d);
+    const tasks = getTasks(d);
+    const key = dateKey(d);
+
+    html += `<div class="week-day-card">
+      <div class="week-day-header ${isTod ? 'today-header' : ''}" onclick="openDayModal('${key}')">
+        <div>
+          <div class="week-day-label ${isTod ? 'today-label' : ''}">${HEB_DAYS_FULL[d.getDay()]}</div>
+          <div class="week-day-date">${d.getDate()} ${HEB_MONTHS[d.getMonth()]}</div>
+        </div>
+        ${isTod ? '<div class="week-day-badge">היום</div>' : ''}
+      </div>`;
+
+    // Tasks
+    if (tasks.length > 0) {
+      html += '<div class="week-day-tasks">';
+      tasks.slice(0,3).forEach(t => {
+        html += `<div class="task-card-sm" style="background:${t.color}30">
+          <div class="task-check-sm ${t.done?'done':''}" onclick="event.stopPropagation();toggleTask('${key}','${t.id}')"></div>
+          <span style="font-family:'${t.font||'Quicksand'}';color:${t.textColor||'#4A3F5C'};${t.done?'text-decoration:line-through;opacity:0.5':''};font-size:12px;">${escHtml(t.text)}</span>
+        </div>`;
+      });
+      if (tasks.length > 3) html += `<div class="more-badge">+ עוד ${tasks.length-3}</div>`;
+      html += '</div>';
+    }
+
+    // Inline add form
+    html += `<div class="week-day-form">
+      <div class="week-add-form" id="weekForm_${key}">
+        <input class="week-task-input" id="weekInput_${key}" placeholder="הוסיפי משימה..." />
+        ${renderMiniColorPicker(key)}
+        <div style="display:flex;gap:6px;align-items:center;margin-top:6px;">
+          <select class="font-select" id="weekFont_${key}" style="font-size:11px;padding:4px 8px;">
+            ${FONTS.map(f=>`<option value="${f.name}">${f.label}</option>`).join('')}
+          </select>
+          <button class="week-add-btn" onclick="addTaskFromWeek('${key}')">הוסיפי ✨</button>
+        </div>
+      </div>
+    </div>`;
+
+    html += '</div>';
+  }
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function renderMiniColorPicker(key) {
+  return `<div style="display:flex;gap:4px;flex-wrap:wrap;">
+    ${TASK_COLORS.map((c,i) => `<div class="color-swatch ${i===0?'selected':''}" style="background:${c};width:18px;height:18px;" onclick="selectWeekColor('${key}','${c}',this)"></div>`).join('')}
+  </div>`;
+}
+
+function selectWeekColor(key, color, el) {
+  const form = document.getElementById('weekForm_' + key);
+  form.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  el.closest('.week-add-form').dataset.color = color;
+}
+
+function addTaskFromWeek(key) {
+  const input = document.getElementById('weekInput_' + key);
+  const text = input.value.trim();
+  if (!text) return;
+  const form = document.getElementById('weekForm_' + key);
+  const color = form.dataset.color || TASK_COLORS[0];
+  const fontEl = document.getElementById('weekFont_' + key);
+  const font = fontEl ? fontEl.value : FONTS[0].name;
+  const d = new Date(key);
+  const tasks = getTasks(d);
+  tasks.push({ id: uid(), text, done: false, color, font, textColor: TEXT_COLORS[0] });
+  saveTasks(d, tasks);
+  input.value = '';
+  render();
+}
+
+// ============================================================
+// DAY VIEW
+// ============================================================
+function renderDay(container) {
+  const d = new Date(cursor);
+  const key = dateKey(d);
+  const tasks = getTasks(d);
+  const stickers = getStickers(d);
+  const isTod = isToday(d);
+
+  let html = `<div class="day-view fade-in">
+    <div class="day-view-header">
+      <div class="day-view-title" style="${isTod?'color:var(--today)':''}">${HEB_DAYS_FULL[d.getDay()]}</div>
+      <div class="day-view-date">${d.getDate()} ${HEB_MONTHS[d.getMonth()]} ${d.getFullYear()}</div>
+    </div>`;
+
+  // Placed stickers
+  html += `<div class="day-view-stickers" id="dayStickers">`;
+  stickers.forEach((s,i) => {
+    html += `<span class="placed-sticker" onclick="removeSticker('${key}',${i})">${s}</span>`;
+  });
+  if (stickers.length === 0) html += `<span style="color:var(--text-soft);font-size:12px;">לחצי על מדבקה למעלה ✨</span>`;
+  html += `</div>`;
+
+  // Tasks
+  if (tasks.length > 0) {
+    html += '<div class="modal-tasks">';
+    tasks.forEach(t => {
+      html += renderTaskCard(key, t, 'full');
+    });
+    html += '</div>';
+  } else {
+    html += '<div class="empty-day">אין עדיין משימות ליום הזה 🌸</div>';
+  }
+
+  // Add form
+  html += renderAddForm(key, 'day');
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+// ============================================================
+// MODAL (for month click / week day header click)
+// ============================================================
+function openDayModal(key) {
+  const d = new Date(key);
+  const tasks = getTasks(d);
+  const stickers = getStickers(d);
+  const isTod = isToday(d);
+
+  document.getElementById('modalTitle').textContent =
+    HEB_DAYS_FULL[d.getDay()] + ', ' + d.getDate() + ' ' + HEB_MONTHS[d.getMonth()];
+
+  let html = '';
+
+  // Stickers
+  html += `<div class="modal-stickers">`;
+  stickers.forEach((s,i) => {
+    html += `<span class="placed-sticker" onclick="removeStickerModal('${key}',${i})">${s}</span>`;
+  });
+  if (stickers.length === 0) html += `<span style="color:var(--text-soft);font-size:12px;">לחצי על מדבקה למעלה ✨</span>`;
+  html += '</div>';
+
+  // Tasks
+  html += '<div class="modal-tasks">';
+  if (tasks.length > 0) {
+    tasks.forEach(t => html += renderTaskCard(key, t, 'modal'));
+  } else {
+    html += '<div class="empty-day">אין עדיין משימות 🌸</div>';
+  }
+  html += '</div>';
+
+  // Add form
+  html += renderAddForm(key, 'modal');
+
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('open');
+  window._modalKey = key;
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  window._modalKey = null;
+  render();
+}
+
+function closeModalIfBg(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+// ============================================================
+// TASK CARD
+// ============================================================
+function renderTaskCard(key, t, mode) {
+  const sm = mode === 'modal' || mode === 'day';
+  return `<div class="task-card" style="background:${t.color}40;">
+    <div class="task-check ${t.done?'done':''}" onclick="toggleTask('${key}','${t.id}','${mode}')"></div>
+    <div class="task-text ${t.done?'done':''}"
+      style="font-family:'${t.font||'Quicksand'}';color:${t.textColor||'#4A3F5C'}">${escHtml(t.text)}</div>
+    <button class="task-delete" onclick="deleteTask('${key}','${t.id}','${mode}')">✕</button>
+  </div>`;
+}
+
+// ============================================================
+// ADD TASK FORM
+// ============================================================
+function renderAddForm(key, mode) {
+  const colors = TASK_COLORS.map((c,i) =>
+    `<div class="color-swatch ${i===0?'selected':''}" style="background:${c}" onclick="formSelectColor('${c}',this)" data-color="${c}"></div>`
+  ).join('');
+
+  const textColors = TEXT_COLORS.map((c,i) =>
+    `<div class="text-color-dot ${i===0?'selected':''}" style="background:${c};border-color:${i===0?'rgba(80,50,100,0.5)':'transparent'};border:2px solid ${i===0?'rgba(80,50,100,0.5)':'rgba(200,170,220,0.3)'}" onclick="formSelectTextColor('${c}',this)" data-color="${c}"></div>`
+  ).join('');
+
+  const fonts = FONTS.map(f =>
+    `<option value="${f.name}" style="font-family:'${f.name}'">${f.label}</option>`
+  ).join('');
+
+  const prefix = mode + '_' + key;
+
+  return `<div class="add-task-form" id="form_${prefix}">
+    <div class="form-title">✏️ משימה חדשה</div>
+    <textarea class="task-input" id="input_${prefix}" placeholder="כתבי את המשימה שלך..."></textarea>
+    <div class="form-options">
+      <div>
+        <div class="label-row"><span class="label-text">צבע כרטיסייה</span></div>
+        <div class="color-picker">${colors}</div>
+      </div>
+      <div class="section-sep"></div>
+      <div>
+        <div class="label-row"><span class="label-text">צבע טקסט</span></div>
+        <div class="text-color-picker">${textColors}</div>
+      </div>
+    </div>
+    <div class="inline-options">
+      <div>
+        <div class="label-row"><span class="label-text">גופן</span></div>
+        <select class="font-select" id="font_${prefix}">${fonts}</select>
+      </div>
+    </div>
+    <button class="add-btn" onclick="addTask('${key}','${prefix}','${mode}')">הוסיפי משימה ✨</button>
+  </div>`;
+}
+
+function formSelectColor(color, el) {
+  el.closest('.color-picker').querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function formSelectTextColor(color, el) {
+  el.closest('.text-color-picker').querySelectorAll('.text-color-dot').forEach(s => {
+    s.classList.remove('selected');
+    s.style.border = '2px solid rgba(200,170,220,0.3)';
+  });
+  el.classList.add('selected');
+  el.style.border = '2px solid rgba(80,50,100,0.5)';
+}
+
+function getFormData(prefix) {
+  const form = document.getElementById('form_' + prefix);
+  if (!form) return null;
+
+  const input = document.getElementById('input_' + prefix);
+  const text = input ? input.value.trim() : '';
+
+  const colorEl = form.querySelector('.color-swatch.selected');
+  const color = colorEl ? colorEl.dataset.color : TASK_COLORS[0];
+
+  const textColorEl = form.querySelector('.text-color-dot.selected');
+  const textColor = textColorEl ? textColorEl.dataset.color : TEXT_COLORS[0];
+
+  const fontEl = document.getElementById('font_' + prefix);
+  const font = fontEl ? fontEl.value : FONTS[0].name;
+
+  return { text, color, textColor, font };
+}
+
+function addTask(key, prefix, mode) {
+  const data = getFormData(prefix);
+  if (!data || !data.text) return;
+  const d = new Date(key);
+  const tasks = getTasks(d);
+  tasks.push({ id: uid(), text: data.text, done: false, color: data.color, font: data.font, textColor: data.textColor });
+  saveTasks(d, tasks);
+  const input = document.getElementById('input_' + prefix);
+  if (input) input.value = '';
+
+  if (mode === 'modal') {
+    openDayModal(key); // refresh modal
+  } else {
+    render();
+  }
+}
+
+// ============================================================
+// TASK ACTIONS
+// ============================================================
+function toggleTask(key, id, mode) {
+  const d = new Date(key);
+  const tasks = getTasks(d);
+  const t = tasks.find(x => x.id === id);
+  if (t) t.done = !t.done;
+  saveTasks(d, tasks);
+
+  if (mode === 'modal') openDayModal(key);
+  else render();
+}
+
+function deleteTask(key, id, mode) {
+  const d = new Date(key);
+  let tasks = getTasks(d);
+  tasks = tasks.filter(t => t.id !== id);
+  saveTasks(d, tasks);
+  if (mode === 'modal') openDayModal(key);
+  else render();
+}
+
+// ============================================================
+// STICKERS
+// ============================================================
+function addSticker(emoji) {
+  // Determine which day we're adding to
+  let key;
+  if (window._modalKey) {
+    key = window._modalKey;
+  } else {
+    key = dateKey(cursor);
+  }
+
+  const d = new Date(key);
+  const stickers = getStickers(d);
+  stickers.push(emoji);
+  saveStickers(d, stickers);
+
+  if (window._modalKey) {
+    openDayModal(key);
+  } else {
+    render();
+  }
+
+  // Animate sticker bar button
+  event.target.style.transform = 'scale(1.5)';
+  setTimeout(() => { event.target.style.transform = ''; }, 200);
+}
+
+function removeSticker(key, idx) {
+  const d = new Date(key);
+  const stickers = getStickers(d);
+  stickers.splice(idx, 1);
+  saveStickers(d, stickers);
+  render();
+}
+
+function removeStickerModal(key, idx) {
+  const d = new Date(key);
+  const stickers = getStickers(d);
+  stickers.splice(idx, 1);
+  saveStickers(d, stickers);
+  openDayModal(key);
+}
+
+// ============================================================
+// UTIL
+// ============================================================
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+render();
+</script>
+</body>
+</html>
